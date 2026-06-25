@@ -65,9 +65,9 @@ def test_seed_einstellungen(tmp_path):
 
 def test_kunde_unique(tmp_path):
     con = _con(tmp_path)
-    db.kunde_add(con, "bco", "BCO")
+    db.kunde_add(con, "muster", "Muster AG")
     try:
-        db.kunde_add(con, "BCO", "Doppelt")
+        db.kunde_add(con, "MUSTER", "Doppelt")  # gleicher Handle, andere Schreibweise
         assert False, "haette werfen muessen"
     except db.DBFehler:
         pass
@@ -75,17 +75,17 @@ def test_kunde_unique(tmp_path):
 
 def test_voller_flow(tmp_path):
     con = _con(tmp_path)
-    kid = db.kunde_add(con, "bco", "BCO Vorsorge und Treuhand", adresse="Olten")
+    kid = db.kunde_add(con, "muster", "Muster AG", adresse="Musterstadt")
     aid = db.auftrag_add(con, kid, "KI-Skills Vorsorge")
     db.position_add(con, aid, "schulung", "Schulung", 4, "h", 1000, 4000)
-    db.position_add(con, aid, "skill", "bco-finanzplan", 1, "Stk", 1000, 1000)
+    db.position_add(con, aid, "skill", "sf-finanzplan", 1, "Stk", 1000, 1000)
     db.position_add(con, aid, "auslage", "SBB", 1, "CHF", None, 42.5)
 
     offen = db.positionen(con, aid, nur_offen=True)
     assert len(offen) == 3
 
     a = db.auftrag_finden(con, aid)
-    k = db.kunde_finden(con, "bco")
+    k = db.kunde_finden(con, "muster")
     r = db.rechnung_erstellen(con, a, k, offen, mwst_satz=0,
                               frist_tage=30, praefix="")
     assert r["nr"] == "2026-001" or r["nr"].endswith("-001")
@@ -121,10 +121,10 @@ def test_zweite_rechnung_zaehlt_hoch(tmp_path):
 
 def test_offerte_flow(tmp_path):
     con = _con(tmp_path)
-    kid = db.kunde_add(con, "bco", "BCO")
+    kid = db.kunde_add(con, "muster", "Muster AG")
     oid = db.offerte_add(con, kid, "KI-Skills Vorsorge")
     db.offerte_pos_add(con, oid, "schulung", "Schulung", 8, "h", 1000, 8000)
-    db.offerte_pos_add(con, oid, "skill", "bco-finanzplan", 1, "Stk", 1000, 1000)
+    db.offerte_pos_add(con, oid, "skill", "sf-finanzplan", 1, "Stk", 1000, 1000)
     tot = db.offerte_totale(con, oid, 0)
     assert tot["brutto"] == 9000.0
 
@@ -146,7 +146,7 @@ def test_offerte_flow(tmp_path):
     assert sum(p["betrag"] for p in pos) == 9000.0
 
     # daraus direkt Rechnung
-    k = db.kunde_finden(con, "bco")
+    k = db.kunde_finden(con, "muster")
     rech = db.rechnung_erstellen(con, a, k, db.positionen(con, aid, nur_offen=True),
                                  mwst_satz=0, frist_tage=30, praefix="")
     assert rech["brutto"] == 9000.0

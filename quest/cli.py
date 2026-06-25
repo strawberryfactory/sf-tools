@@ -1,11 +1,11 @@
 """
 cli.py — Kommandozeile von quest.
 
-  quest kunde add bco "BCO Vorsorge und Treuhand"
-  quest auftrag add --kunde bco "KI-Skills Vorsorge"
+  quest kunde add muster "Muster AG"
+  quest auftrag add --kunde muster "KI-Skills Vorsorge"
   quest log 4h --auftrag 1 --typ schulung
-  quest skill --auftrag 1 "bco-finanzplan"
-  quest spese 42.50 --auftrag 1 "SBB Olten-Aarau"
+  quest skill --auftrag 1 "sf-finanzplan"
+  quest spese 42.50 --auftrag 1 "SBB Musterstadt-Aarau"
   quest auftrag show 1
   quest rechnung erstellen --auftrag 1            # Vorschau (Entwurf)
   quest rechnung erstellen --auftrag 1 --stellen  # definitiv, Nummer vergeben
@@ -356,11 +356,11 @@ def build_parser():
         prog="quest",
         description="quest — Kunden, Auftraege, Stunden, Auslagen, Rechnungen (SF).",
         epilog="Beispiele:\n"
-               "  quest kunde add bco \"BCO Vorsorge und Treuhand\"\n"
-               "  quest auftrag add --kunde bco \"KI-Skills Vorsorge\"\n"
+               "  quest kunde add muster \"Muster AG\"\n"
+               "  quest auftrag add --kunde muster \"KI-Skills Vorsorge\"\n"
                "  quest log 4h --auftrag 1 --typ schulung\n"
-               "  quest skill --auftrag 1 \"bco-finanzplan\"\n"
-               "  quest spese 42.50 --auftrag 1 \"SBB Olten-Aarau\"\n"
+               "  quest skill --auftrag 1 \"sf-finanzplan\"\n"
+               "  quest spese 42.50 --auftrag 1 \"SBB Musterstadt-Aarau\"\n"
                "  quest rechnung erstellen --auftrag 1 --stellen --md > rechnung.md\n",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )

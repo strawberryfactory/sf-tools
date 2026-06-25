@@ -31,9 +31,9 @@ alias tasks="bash $SFT/tasks.sh"
 Faktura-CLI. Voller Workflow und Garantien in [`quest/README.md`](quest/README.md).
 
 ```sh
-quest kunde add bco "BCO Vorsorge und Treuhand" --adresse "4600 Olten"
-quest offerte add --kunde bco "KI-Skills" -e "Vier Skills + Schulung."
-quest skill "bco-finanzplan" --offerte 1
+quest kunde add muster "Muster AG" --adresse "8000 Musterstadt"
+quest offerte add --kunde muster "KI-Skills" -e "Vier Skills + Schulung."
+quest skill "sf-finanzplan" --offerte 1
 quest offerte stellen 1
 quest offerte md OF-2026-001 | sf-print -o offerte.pdf
 ```

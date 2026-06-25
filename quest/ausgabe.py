@@ -2,7 +2,7 @@
 ausgabe.py — Konsolen-, Markdown- und JSON-Ausgabe von quest.
 
 Die Markdown-Rechnung ist so gebaut, dass sie direkt in einen PDF-Skill
-gepiped werden kann (z.B. /piag-report oder /bco-pdf). Auf dem PDF steht
+gepiped werden kann (z.B. /piag-report oder /sf-pdf). Auf dem PDF steht
 "Auftrag", nie "Quest" -- der Easteregg-Name bleibt im CLI.
 """
 

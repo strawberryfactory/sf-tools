@@ -37,11 +37,11 @@ auf neue Rechnungen, bestehende bleiben.
 ## Workflow
 
 ```sh
-quest kunde add bco "BCO Vorsorge und Treuhand" --adresse "4600 Olten"
+quest kunde add muster "Muster AG" --adresse "8000 Musterstadt"
 
 # Offerte (Schaetzung, eigener Nummernkreis OF-JAHR-NNN)
-quest offerte add --kunde bco "KI-Skills Vorsorge" -e "Vier Skills + Schulung."
-quest skill "bco-finanzplan" --offerte 1          # gleiche Verben, Ziel --offerte
+quest offerte add --kunde muster "KI-Skills Vorsorge" -e "Vier Skills + Schulung."
+quest skill "sf-finanzplan" --offerte 1          # gleiche Verben, Ziel --offerte
 quest log 8h --offerte 1 --typ schulung
 quest spese 80 --offerte 1 "Anfahrt"
 quest offerte stellen 1                            # Nummer + Gueltigkeit
@@ -50,8 +50,8 @@ quest offerte annehmen OF-2026-001                 # -> Auftrag mit Positionen
 
 # Auftrag (Ist-Aufwand, Ziel --auftrag)
 quest log 4h --auftrag 1 --typ schulung
-quest skill "bco-finanzplan" --auftrag 1
-quest spese 42.50 --auftrag 1 "SBB Olten"
+quest skill "sf-finanzplan" --auftrag 1
+quest spese 42.50 --auftrag 1 "SBB Musterstadt"
 quest auftrag show 1
 
 # Rechnung (eigener Nummernkreis JAHR-NNN)
