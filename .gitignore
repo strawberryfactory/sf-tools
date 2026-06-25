@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Lokaler Zustand / Geschaeftsdaten (NIE committen)
+*.sqlite
+*.sqlite-journal
+.config/
+
+# Generierte Ausgaben
+*.pdf
+out.pdf
+*.log
+
+# macOS
+.DS_Store
+
+# Hinweis: fonts/*.ttf werden BEWUSST mitversioniert (Iosevka, SIL-OFL),
+# damit sf-print out-of-the-box rendert.
